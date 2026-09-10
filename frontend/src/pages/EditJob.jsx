@@ -74,6 +74,14 @@ export default function EditJob() {
       e.description = "Job description is required";
     }
 
+    if (!form.location.trim()) {
+      e.location = "Location is required";
+    }
+
+    if (!form.skills.trim() || !form.skills.split(",").some((skill) => skill.trim())) {
+      e.skills = "At least one skill is required";
+    }
+
     if (!form.salary) {
       e.salary = "Salary is required";
     } else if (
@@ -146,6 +154,18 @@ export default function EditJob() {
     );
   }
 
+  if (apiError) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-12">
+        <ErrorMessage message={apiError} />
+        <Link to="/recruiter/jobs" className="btn-secondary mt-4">
+          <ArrowLeft className="h-4 w-4" />
+          Back to My Jobs
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
       <Link
@@ -212,6 +232,8 @@ export default function EditJob() {
               name="location"
               value={form.location}
               onChange={handleChange}
+              error={errors.location}
+              required
             />
 
             <Input
@@ -246,6 +268,8 @@ export default function EditJob() {
               name="skills"
               value={form.skills}
               onChange={handleChange}
+              error={errors.skills}
+              required
             />
           </div>
 

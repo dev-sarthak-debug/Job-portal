@@ -1,10 +1,12 @@
 const Application = require("../models/application.model")
 const Job = require("../models/job.model")
-const { uploadResume } = require("../utils/cloudinary")
+const { uploadResume, deleteResume } = require("../utils/cloudinary")
 
 const mongoose = require("mongoose")
 
 const applyJob = async(req,res)=>{
+    let uploadedResume;
+
     try {
         const { jobId } = req.params
 
@@ -21,6 +23,12 @@ const applyJob = async(req,res)=>{
             return res.status(404).json({
                 message:"Job not found"
             })
+        }
+
+        if (job.createdBy.toString() === req.user.userId) {
+            return res.status(400).json({
+                message: "You cannot apply to your own job"
+            });
         }
 
         const existingApplication = await Application.findOne({
@@ -48,12 +56,12 @@ const applyJob = async(req,res)=>{
             })
         }
 
-        const result = await uploadResume(req.file.buffer)
+        uploadedResume = await uploadResume(req.file.buffer)
 
         const application = await Application.create({
             applicant: req.user.userId,
             job: jobId,
-            resumeUrl:result.secure_url,
+            resumeUrl:uploadedResume.secure_url,
             coverLetter: typeof coverLetter === "string" ? coverLetter.trim() : undefined
         })
 
@@ -67,6 +75,10 @@ const applyJob = async(req,res)=>{
     } catch (error) {
 
         console.log("Apply for job error:",error.message);
+
+        if (uploadedResume?.public_id) {
+            await deleteResume(uploadedResume.public_id).catch(() => {});
+        }
 
         if (error.code === 11000) {
             return res.status(400).json({

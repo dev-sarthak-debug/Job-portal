@@ -5,7 +5,7 @@ import { formatDate } from "../utils/constants";
 
 export default function ApplicationCard({ application }) {
   const job = application.job || {};
-  const resumeUrl = application.resume;
+  const resumeUrl = application.resumeUrl;
 
   return (
     <div className="card-hover p-5 flex flex-col gap-3 animate-slide-up">

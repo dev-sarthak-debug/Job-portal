@@ -28,7 +28,7 @@ const createJob = async(req,res)=>{
         {
             return res.status(400).json({
                 message: "All fields are required and must be valid non-empty values"
-            })
+            });
         }
 
         if (title.trim().length > 200 || company.trim().length > 100 || location.trim().length > 200 || description.trim().length > 10000) {
@@ -59,8 +59,8 @@ const createJob = async(req,res)=>{
         if (typeof jobType !== "string") {
             return res.status(400).json({
                 message: "Job type must be a string"
-        });
-}
+            });
+        }
         const normalizedJobType = jobType.toUpperCase();
 
         const allowedJobTypes = [
@@ -276,13 +276,18 @@ const updateJob = async(req,res)=>{
         }
 
         let sanitizedSkills;
+
         if (skills !== undefined) {
             if (!Array.isArray(skills)) {
                 return res.status(400).json({
                     message: "Skills must be an array"
                 });
             }
-            sanitizedSkills = skills.map(s => typeof s === "string" ? s.trim() : "").filter(Boolean);
+
+            sanitizedSkills = skills
+                .map(s => typeof s === "string" ? s.trim() : "")
+                .filter(Boolean);
+
             if (sanitizedSkills.length === 0) {
                 return res.status(400).json({
                     message: "Skills must contain at least one valid skill"

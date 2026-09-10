@@ -26,8 +26,15 @@ const uploadResume = (buffer)=>{
     });
 };
 
+const deleteResume = (publicId) => {
+    return cloudinary.uploader.destroy(publicId, {
+        resource_type: "image"
+    });
+};
+
 
 module.exports = {
     cloudinary,
-    uploadResume
+    uploadResume,
+    deleteResume
 }

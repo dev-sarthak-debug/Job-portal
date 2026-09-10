@@ -41,6 +41,14 @@ export default function CreateJob() {
       e.description = "Job description is required";
     }
 
+    if (!form.location.trim()) {
+      e.location = "Location is required";
+    }
+
+    if (!form.skills.trim() || !form.skills.split(",").some((skill) => skill.trim())) {
+      e.skills = "At least one skill is required";
+    }
+
     if (!form.salary) {
       e.salary = "Salary is required";
     } else if (
@@ -174,6 +182,8 @@ export default function CreateJob() {
               value={form.location}
               onChange={handleChange}
               placeholder="e.g. San Francisco, CA"
+              error={errors.location}
+              required
             />
 
             <Input
@@ -210,6 +220,8 @@ export default function CreateJob() {
               value={form.skills}
               onChange={handleChange}
               placeholder="e.g. React, JavaScript, CSS"
+              error={errors.skills}
+              required
             />
           </div>
 

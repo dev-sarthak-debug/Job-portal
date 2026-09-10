@@ -47,6 +47,7 @@ api.interceptors.response.use(
         return api(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError);
+        window.dispatchEvent(new Event("auth:refresh-failed"));
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;

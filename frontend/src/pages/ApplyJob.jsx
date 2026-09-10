@@ -123,6 +123,18 @@ export default function ApplyJob() {
     );
   }
 
+  if (error && !job) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-12">
+        <ErrorMessage message={error} />
+        <Link to="/jobs" className="btn-secondary mt-4">
+          <ArrowLeft className="h-4 w-4" />
+          Back to Jobs
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
       <Link

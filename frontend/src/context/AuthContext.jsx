@@ -22,12 +22,19 @@ export function AuthProvider({ children }) {
     }, []);
 
     useEffect(() => {
+        const handleRefreshFailure = () => setUser(null);
+        window.addEventListener("auth:refresh-failed", handleRefreshFailure);
+
         const init = async () => {
             await checkAuth();
             setLoading(false);
         };
 
         init();
+
+        return () => {
+            window.removeEventListener("auth:refresh-failed", handleRefreshFailure);
+        };
     }, [checkAuth]);
 
     const login = useCallback(async (credentials) => {

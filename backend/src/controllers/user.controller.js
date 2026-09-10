@@ -41,6 +41,12 @@ const updateProfile = async(req,res)=>{
 
         const {name, email} = req.body
 
+        if (name === undefined && email === undefined){
+        return res.status(400).json({
+            message: "Name or email is required"
+        });
+    }
+
         const user = await User.findById(userId)
 
         if(!user){

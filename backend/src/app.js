@@ -7,8 +7,9 @@ const userRoutes = require("./routes/user.route");
 const jobRoutes = require("./routes/job.route")
 const applicantRoutes = require("./routes/application.route")
 
+// const allowedOrigin = process.env.FRONTEND_URL;
 app.use(cors({
-    origin:"http://localhost:5173",
+    origin:process.env.FRONTEND_URL,
     credentials:true
 }))
 
