@@ -113,7 +113,7 @@ export default function CreateJob() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
+    <div className="page-shell max-w-4xl animate-fade-in">
       <Link
         to="/recruiter/jobs"
         className="mb-6 flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700 transition-colors"
@@ -122,16 +122,15 @@ export default function CreateJob() {
         Back to My Jobs
       </Link>
 
-      <div className="card p-6 sm:p-8 animate-slide-up">
-        <h1 className="text-2xl font-bold text-slate-900">
+      <div className="card overflow-hidden animate-slide-up"><div className="bg-gradient-to-r from-primary-800 to-indigo-700 px-6 py-8 text-white sm:px-8"><p className="text-xs font-extrabold uppercase tracking-[.16em] text-primary-200">Hiring workspace</p><h1 className="mt-2 text-2xl font-extrabold">
           Post a New Job
         </h1>
 
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-primary-100">
           Fill in the details below to create a new job posting
         </p>
 
-        {apiError && (
+        </div><div className="p-6 sm:p-8">{apiError && (
           <ErrorMessage
             message={apiError}
             onClose={() => setApiError("")}
@@ -141,7 +140,7 @@ export default function CreateJob() {
 
         <form
           onSubmit={handleSubmit}
-          className="mt-6 space-y-5"
+          className="mt-6 space-y-6"
           noValidate
         >
           <Input
@@ -234,7 +233,7 @@ export default function CreateJob() {
             Create Job Posting
           </Button>
         </form>
-      </div>
+      </div></div>
     </div>
   );
 }

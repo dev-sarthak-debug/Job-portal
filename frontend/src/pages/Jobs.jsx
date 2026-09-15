@@ -1,8 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
-import { Search, Briefcase } from "lucide-react";
+import { Briefcase } from "lucide-react";
 import JobCard from "../components/JobCard";
 import JobFilters from "../components/JobFilters";
-import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorMessage from "../components/ErrorMessage";
 import JobCardSkeletonList from "../components/Skeleton";
 import { jobService } from "../services";
@@ -46,10 +45,11 @@ export default function Jobs() {
   }, [fetchJobs]);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Browse Jobs</h1>
-        <p className="mt-1 text-sm text-slate-500">
+    <div className="page-shell animate-fade-in">
+      <div className="mb-8">
+        <p className="page-kicker">Opportunity explorer</p>
+        <h1 className="page-title">Browse jobs</h1>
+        <p className="page-subtitle">
           Find your next career opportunity
         </p>
       </div>
@@ -74,7 +74,7 @@ export default function Jobs() {
         </div>
       ) : (
         <>
-          <p className="mb-4 text-sm text-slate-500">
+          <p className="mb-4 text-sm font-semibold text-slate-500">
             {jobs.length} {jobs.length === 1 ? "job" : "jobs"} found
           </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

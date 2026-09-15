@@ -63,7 +63,7 @@ export default function JobApplications() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
+    <div className="page-shell animate-fade-in">
       <Link
         to="/recruiter/jobs"
         className="mb-6 flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700 transition-colors"
@@ -72,9 +72,9 @@ export default function JobApplications() {
         Back to My Jobs
       </Link>
 
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Applications</h1>
-        <p className="mt-1 text-sm text-slate-500">
+      <div className="mb-8">
+        <p className="page-kicker">Candidate pipeline</p><h1 className="page-title">Applications</h1>
+        <p className="page-subtitle">
           Review and manage applications for this job
         </p>
       </div>
@@ -105,7 +105,7 @@ export default function JobApplications() {
             const applicant = app.applicant || app.user || {};
             const appId = app._id || app.id;
             return (
-              <div key={appId} className="card-hover p-5 animate-slide-up">
+              <div key={appId} className="card-hover p-6 animate-slide-up">
                 <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
                   {/* Applicant info */}
                   <div className="flex-1 min-w-0">

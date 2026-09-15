@@ -8,10 +8,10 @@ export default function ApplicationCard({ application }) {
   const resumeUrl = application.resumeUrl;
 
   return (
-    <div className="card-hover p-5 flex flex-col gap-3 animate-slide-up">
+    <div className="card-hover flex flex-col gap-4 p-5 animate-slide-up">
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
-          <Link
+          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-600"><FileText className="h-5 w-5" /></div><Link
             to={`/jobs/${job._id || job.id}`}
             className="text-base font-semibold text-slate-900 hover:text-primary-600 transition-colors"
           >
@@ -25,7 +25,7 @@ export default function ApplicationCard({ application }) {
         <StatusBadge status={application.status} />
       </div>
 
-      <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-slate-600">
+      <div className="flex flex-wrap gap-x-4 gap-y-1.5 border-y border-slate-100 py-3 text-sm text-slate-600">
         {job.location && (
           <span className="flex items-center gap-1">
             <MapPin className="h-3.5 w-3.5 text-slate-400" />

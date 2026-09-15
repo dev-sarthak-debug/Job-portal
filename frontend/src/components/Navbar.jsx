@@ -43,10 +43,10 @@ export default function Navbar() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `text-sm font-medium transition-colors rounded-md ${
+    `rounded-xl px-3 py-2 text-sm font-bold transition-all ${
       isActive
-        ? "text-primary-600"
-        : "text-slate-600 hover:text-slate-900"
+        ? "bg-primary-50 text-primary-700"
+        : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
     }`;
 
   const mobileNavLinkClass = ({ isActive }) =>
@@ -68,15 +68,15 @@ export default function Navbar() {
     : "";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-white/80 bg-white/75 backdrop-blur-xl">
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+        <div className="flex h-[4.75rem] items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2" onClick={closeMobile}>
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-600">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-indigo-700 shadow-lg shadow-primary-500/25">
               <Briefcase className="h-5 w-5 text-white" />
             </div>
-            <span className="text-lg font-bold text-slate-900">RecruitX</span>
+            <span className="text-lg font-extrabold tracking-tight text-slate-900">Recruit<span className="text-primary-600">X</span></span>
           </Link>
 
           {/* Desktop nav */}
@@ -114,7 +114,7 @@ export default function Navbar() {
                 <div className="relative" ref={userMenuRef}>
                   <button
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
-                    className="flex items-center gap-2 rounded-lg border border-slate-200 px-2 py-1.5 text-sm hover:bg-slate-50 transition-colors"
+                    className="flex items-center gap-2 rounded-xl border border-white bg-white/80 px-2 py-1.5 text-sm shadow-sm hover:bg-primary-50 transition-colors"
                     aria-label="User menu"
                     aria-expanded={userMenuOpen}
                   >
@@ -124,7 +124,7 @@ export default function Navbar() {
                     <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
                   </button>
                   {userMenuOpen && (
-                    <div className="absolute right-0 mt-2 w-56 rounded-xl border border-slate-200 bg-white py-2 shadow-lg animate-scale-in">
+                    <div className="absolute right-0 mt-3 w-56 rounded-2xl border border-white bg-white/95 py-2 shadow-2xl shadow-slate-900/10 backdrop-blur-xl animate-scale-in">
                       <div className="border-b border-slate-100 px-4 py-2">
                         <p className="text-sm font-semibold text-slate-900 truncate">
                           {user?.name}
@@ -168,7 +168,7 @@ export default function Navbar() {
           {/* Mobile toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden rounded-lg p-2 text-slate-600 hover:bg-slate-100 transition-colors"
+            className="md:hidden rounded-xl p-2 text-slate-600 hover:bg-primary-50 transition-colors"
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
           >

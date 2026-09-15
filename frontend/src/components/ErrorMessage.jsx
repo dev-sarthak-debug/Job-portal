@@ -4,7 +4,7 @@ export default function ErrorMessage({ message, onClose, onRetry, className = ""
   if (!message) return null;
   return (
     <div
-      className={`flex items-start gap-3 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700 ${className}`}
+      className={`flex items-start gap-3 rounded-2xl border border-error-200 bg-error-50/90 px-4 py-3 text-sm text-error-700 shadow-sm ${className}`}
       role="alert"
     >
       <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-error-500" />

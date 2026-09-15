@@ -76,14 +76,12 @@ export default function RecruiterJobs() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
-      <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div className="page-shell animate-fade-in">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
-            My Jobs
-          </h1>
+          <p className="page-kicker">Hiring workspace</p><h1 className="page-title">My jobs</h1>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="page-subtitle">
             Manage your job postings
           </p>
         </div>
@@ -139,7 +137,7 @@ export default function RecruiterJobs() {
             return (
               <div
                 key={jobId}
-                className="card-hover p-5 animate-slide-up"
+                className="card-hover p-6 animate-slide-up"
               >
                 <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
                   <div className="flex-1 min-w-0">

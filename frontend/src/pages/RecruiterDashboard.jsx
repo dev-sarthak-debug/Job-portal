@@ -90,10 +90,10 @@
     ];
 
     return (
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">Recruiter Dashboard</h1>
-          <p className="mt-1 text-sm text-slate-500">
+      <div className="page-shell animate-fade-in">
+        <div className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-r from-slate-950 via-primary-900 to-indigo-800 px-6 py-8 text-white sm:px-8"><div className="absolute -right-10 -top-12 h-48 w-48 rounded-full border-[24px] border-white/10" />
+          <p className="relative text-xs font-extrabold uppercase tracking-[.16em] text-primary-200">Hiring command center</p><h1 className="relative mt-2 text-3xl font-extrabold">Recruiter dashboard</h1>
+          <p className="relative mt-1 text-sm text-primary-100">
             Overview of your hiring activity
           </p>
         </div>

@@ -94,11 +94,11 @@ export default function Profile() {
       : "bg-primary-100 text-primary-700";
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
+    <div className="page-shell max-w-4xl animate-fade-in">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">My Profile</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="page-kicker">Account space</p><h1 className="page-title">My profile</h1>
+          <p className="page-subtitle">
             View and manage your account information
           </p>
         </div>
@@ -125,16 +125,15 @@ export default function Profile() {
         </div>
       )}
 
-      <div className="card mt-6 p-6 sm:p-8 animate-slide-up">
-        <div className="flex items-center gap-4">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary-100">
+      <div className="card mt-7 overflow-hidden animate-slide-up"><div className="bg-gradient-to-r from-primary-800 to-indigo-700 px-6 py-8 sm:px-8"><div className="flex items-center gap-4">
+          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white/15">
             <User className="h-10 w-10 text-primary-600" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-slate-900">{profile.name}</h2>
+            <h2 className="text-xl font-extrabold text-white">{profile.name}</h2>
             <span className={`badge mt-1 ${roleColor}`}>{roleLabel}</span>
           </div>
-        </div>
+        </div></div><div className="p-6 sm:p-8">
 
         {isEditing ? (
           <form onSubmit={handleUpdate} className="mt-8 space-y-4">
@@ -207,7 +206,7 @@ export default function Profile() {
           </div>
         </div>
         )}
-      </div>
+      </div></div>
     </div>
   );
 }

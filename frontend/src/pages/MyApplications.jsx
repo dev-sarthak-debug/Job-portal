@@ -32,10 +32,11 @@ export default function MyApplications() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">My Applications</h1>
-        <p className="mt-1 text-sm text-slate-500">
+    <div className="page-shell animate-fade-in">
+      <div className="mb-8">
+        <p className="page-kicker">Your career pipeline</p>
+        <h1 className="page-title">My applications</h1>
+        <p className="page-subtitle">
           Track the status of your job applications
         </p>
       </div>
@@ -63,7 +64,7 @@ export default function MyApplications() {
         </div>
       ) : (
         <>
-          <p className="mb-4 text-sm text-slate-500">
+          <p className="mb-4 text-sm font-semibold text-slate-500">
             {applications.length} {applications.length === 1 ? "application" : "applications"} submitted
           </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

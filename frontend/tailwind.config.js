@@ -5,17 +5,17 @@ export default {
     extend: {
       colors: {
         primary: {
-          50: "#eff6ff",
-          100: "#dbeafe",
-          200: "#bfdbfe",
-          300: "#93c5fd",
-          400: "#60a5fa",
-          500: "#3b82f6",
-          600: "#2563eb",
-          700: "#1d4ed8",
-          800: "#1e40af",
-          900: "#1e3a8a",
-          950: "#172554",
+          50: "#f3f2ff",
+          100: "#e9e7ff",
+          200: "#d7d3ff",
+          300: "#bcb3ff",
+          400: "#9788ff",
+          500: "#7464f6",
+          600: "#5b4bea",
+          700: "#493acb",
+          800: "#3d31a5",
+          900: "#342c84",
+          950: "#201b51",
         },
         accent: {
           50: "#f0fdfa",
@@ -67,11 +67,11 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["Manrope", "Inter", "system-ui", "sans-serif"],
       },
       animation: {
         "fade-in": "fadeIn 0.3s ease-in-out",
-        "slide-up": "slideUp 0.4s ease-out",
+        "slide-up": "slideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
         "scale-in": "scaleIn 0.2s ease-out",
       },
       keyframes: {

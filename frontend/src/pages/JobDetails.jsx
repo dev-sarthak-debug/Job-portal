@@ -95,7 +95,7 @@ export default function JobDetails() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
+    <div className="page-shell max-w-5xl animate-fade-in">
       <Link
         to="/jobs"
         className="mb-6 flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700 transition-colors"
@@ -104,12 +104,14 @@ export default function JobDetails() {
         Back to Jobs
       </Link>
 
-      <div className="card p-6 sm:p-8 animate-slide-up">
+      <div className="card overflow-hidden p-0 animate-slide-up">
+        <div className="relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-700 to-indigo-700 p-6 text-white sm:p-8">
+          <div className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full border-[28px] border-white/10" />
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div className="flex-1">
             <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="text-2xl font-bold text-slate-900">
+              <h1 className="text-2xl font-extrabold text-white">
                 {job.title}
               </h1>
 
@@ -123,29 +125,29 @@ export default function JobDetails() {
               </span>
             </div>
 
-            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-primary-100">
               <span className="flex items-center gap-1.5">
-                <Building2 className="h-4 w-4 text-slate-400" />
+                <Building2 className="h-4 w-4 text-primary-200" />
                 {job.company}
               </span>
 
               {job.location && (
                 <span className="flex items-center gap-1.5">
-                  <MapPin className="h-4 w-4 text-slate-400" />
+                  <MapPin className="h-4 w-4 text-primary-200" />
                   {job.location}
                 </span>
               )}
 
               {job.salary !== undefined && job.salary !== null && (
                 <span className="flex items-center gap-1.5">
-                  <DollarSign className="h-4 w-4 text-slate-400" />
+                  <DollarSign className="h-4 w-4 text-primary-200" />
                   {formatSalary(job.salary)}
                 </span>
               )}
 
               {job.createdAt && (
                 <span className="flex items-center gap-1.5">
-                  <Calendar className="h-4 w-4 text-slate-400" />
+                  <Calendar className="h-4 w-4 text-primary-200" />
                   Posted {formatDate(job.createdAt)}
                 </span>
               )}
@@ -154,7 +156,7 @@ export default function JobDetails() {
 
           {/* Role-aware Apply button */}
           {isAuthenticated && isJobSeeker && (
-            <Button onClick={handleApplyClick} className="flex-shrink-0">
+            <Button onClick={handleApplyClick} className="flex-shrink-0 bg-white text-primary-700 hover:bg-primary-50">
               Apply Now
             </Button>
           )}
@@ -172,6 +174,8 @@ export default function JobDetails() {
           )}
         </div>
 
+        </div>
+        <div className="p-6 sm:p-8">
         {/* Description */}
         {job.description && (
           <div className="mt-8 border-t border-slate-100 pt-6">
@@ -231,7 +235,7 @@ export default function JobDetails() {
             </div>
           </div>
         )}
-      </div>
+        </div></div>
     </div>
   );
 }

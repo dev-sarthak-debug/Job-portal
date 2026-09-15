@@ -1,4 +1,4 @@
-import { Search, MapPin, Briefcase, X } from "lucide-react";
+import { Search, MapPin, X } from "lucide-react";
 import { JOB_TYPES, formatJobType } from "../utils/constants";
 
 export default function JobFilters({ filters, onChange }) {
@@ -25,8 +25,11 @@ export default function JobFilters({ filters, onChange }) {
   const hasFilters = filters.search || filters.location || filters.jobType || filters.skills;
 
   return (
-    <div className="card p-4 mb-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+    <div className="soft-panel mb-7 p-4 sm:p-5">
+      <div className="mb-4 flex items-center justify-between"><div><p className="text-sm font-extrabold text-slate-900">Find your next role</p><p className="mt-0.5 text-xs text-slate-500">Refine opportunities by what matters to you.</p></div>{hasFilters && (
+        <button onClick={clearFilters} className="hidden items-center gap-1 text-xs font-bold text-primary-600 hover:text-primary-800 sm:flex"><X className="h-3.5 w-3.5" /> Clear all</button>
+      )}</div>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
           <input
@@ -72,7 +75,7 @@ export default function JobFilters({ filters, onChange }) {
       </div>
 
       {hasFilters && (
-        <div className="mt-3 flex justify-end">
+          <div className="mt-3 flex justify-end sm:hidden">
           <button
             onClick={clearFilters}
             className="flex items-center gap-1 text-sm text-slate-500 hover:text-slate-700 transition-colors"

@@ -21,7 +21,7 @@ export default function Modal({ isOpen, onClose, title, children }) {
         className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative z-10 w-full max-w-md rounded-xl bg-white shadow-2xl animate-scale-in">
+      <div className="relative z-10 w-full max-w-md rounded-3xl border border-white bg-white/95 shadow-2xl animate-scale-in">
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
           <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
           <button

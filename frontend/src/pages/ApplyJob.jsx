@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { Upload, FileText, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { applicationService, jobService } from "../services";
-import { useAuth } from "../context/AuthContext";
 import Button from "../components/Button";
 import Textarea from "../components/Textarea";
 import ErrorMessage from "../components/ErrorMessage";
@@ -11,8 +10,6 @@ import { getErrorMessage } from "../utils/constants";
 
 export default function ApplyJob() {
   const { id } = useParams();
-  const navigate = useNavigate();
-  const { isAuthenticated, isJobSeeker } = useAuth();
 
   const [job, setJob] = useState(null);
   const [loadingJob, setLoadingJob] = useState(true);
@@ -136,7 +133,7 @@ export default function ApplyJob() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6 lg:px-8 animate-fade-in">
+    <div className="page-shell max-w-3xl animate-fade-in">
       <Link
         to={`/jobs/${id}`}
         className="mb-6 flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700 transition-colors"
@@ -145,18 +142,18 @@ export default function ApplyJob() {
         Back to Job
       </Link>
 
-      <div className="card p-6 sm:p-8 animate-slide-up">
-        <h1 className="text-2xl font-bold text-slate-900">
+      <div className="card overflow-hidden animate-slide-up"><div className="bg-gradient-to-r from-primary-700 to-indigo-700 px-6 py-7 text-white sm:px-8">
+        <p className="text-xs font-extrabold uppercase tracking-[.16em] text-primary-200">Application workspace</p><h1 className="mt-2 text-2xl font-extrabold">
           Apply for this position
         </h1>
 
         {job && (
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-primary-100">
             {job.title} at {job.company}
           </p>
         )}
 
-        {error && <ErrorMessage message={error} className="mt-4" />}
+        </div><div className="p-6 sm:p-8">{error && <ErrorMessage message={error} className="mb-4" />}
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-5">
           {/* Resume upload */}
@@ -165,8 +162,8 @@ export default function ApplyJob() {
               Resume (PDF - max 5MB)
             </label>
 
-            <div className="mt-1 flex items-center gap-3">
-              <label className="btn-secondary cursor-pointer">
+            <div className="mt-1 flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-primary-200 bg-primary-50/50 p-4">
+              <label className="btn-secondary cursor-pointer bg-white">
                 <Upload className="h-4 w-4" />
                 Choose File
 
@@ -208,7 +205,7 @@ export default function ApplyJob() {
             Submit Application
           </Button>
         </form>
-      </div>
+      </div></div>
     </div>
   );
 }

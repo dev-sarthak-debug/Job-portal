@@ -26,7 +26,7 @@ import AccessDenied from "./pages/AccessDenied";
 export default function App() {
   return (
     <AuthProvider>
-      <div className="flex min-h-screen flex-col">
+      <div className="flex min-h-screen flex-col overflow-hidden">
         <Navbar />
         <main className="flex-1">
           <Routes>
